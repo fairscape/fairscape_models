@@ -4,7 +4,14 @@
 	"image": "mcr.microsoft.com/devcontainers/python:3",
 	"features": {},
 	"runArgs": ["--name", "fairscape_models"],
-	"mounts": [],
+    "mounts": [
+		// Mount the local project root into the container at /workspace
+		{
+			"source": "/mnt/e/Work/Data",
+			"target": "/mnt/data/",
+			"type": "bind"
+		}
+	],
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
