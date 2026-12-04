@@ -40,7 +40,7 @@ schema-infer = [
     "pydicom",
 ]
 # SHACL validation against the FAIRSCAPE profile shapes (fairscape_models.validation.shacl).
-shacl = ["pyshacl>=0.27"]
+shacl = []
 # HTML datasheet rendering (fairscape_models.datasheet).
 datasheet = ["jinja2>=3.1"]
 
