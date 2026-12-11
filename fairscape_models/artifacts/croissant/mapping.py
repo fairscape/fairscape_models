@@ -3,12 +3,12 @@ from pydantic import BaseModel
 from functools import partial
 
 from fairscape_models.rocrate import ROCrateV1_2, Dataset as ROCrateDataset, Schema as ROCrateSchema
-from fairscape_models.conversion.models import (
+from fairscape_models.artifacts.croissant.models import (
     CroissantDataset, CroissantFileObject, CroissantRecordSet, CroissantField,
     CroissantSource, CroissantIdentifier, DEFAULT_CROISSANT_CONTEXT
 )
-import fairscape_models.conversion.mapping.utils as conversion_utils
-from fairscape_models.conversion.converter import ROCToTargetConverter
+import fairscape_models.artifacts.mapping_utils as conversion_utils
+from fairscape_models.artifacts.converter import ROCToTargetConverter
 
 class EncodingFormat:
     CSV = "text/csv"

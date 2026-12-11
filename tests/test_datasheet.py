@@ -10,8 +10,8 @@ import pytest
 pytest.importorskip("jinja2")
 
 from fairscape_models.rocrate import ROCrateV1_2  # noqa: E402
-from fairscape_models.datasheet import DatasheetPage, GenerateDatasheet  # noqa: E402
-from fairscape_models.datasheet import generate as gen  # noqa: E402
+from fairscape_models.artifacts.datasheet import DatasheetPage, GenerateDatasheet  # noqa: E402
+from fairscape_models.artifacts.datasheet import generate as gen  # noqa: E402
 
 TESTS = pathlib.Path(__file__).parent
 CHORUS = TESTS / "datasheet" / "chorus"
@@ -355,7 +355,7 @@ def test_search_kind_and_access():
 def test_preview_models_computed_fields():
     """The preview page models ship with the datasheet package; their
     computed fields are data-only."""
-    from fairscape_models.datasheet.models import ComputationDetails, Entry, PreviewPage, RefRow, Tab
+    from fairscape_models.artifacts.datasheet.models import ComputationDetails, Entry, PreviewPage, RefRow, Tab
     assert not ComputationDetails().any
     assert ComputationDetails(command="run").any
     assert ComputationDetails(inputs=[RefRow(id="ark:59852/a", name="a")]).any

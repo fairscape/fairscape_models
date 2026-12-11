@@ -41,7 +41,7 @@ schema-infer = [
 ]
 # SHACL validation against the FAIRSCAPE profile shapes (fairscape_models.validation.shacl).
 shacl = ["pyshacl>=0.27"]
-# HTML datasheet rendering (fairscape_models.datasheet).
+# HTML datasheet rendering (fairscape_models.artifacts.datasheet).
 datasheet = ["jinja2>=3.1"]
 
 [project.urls]
@@ -53,11 +53,16 @@ include-package-data = true
 [tool.setuptools.package-data]
 "fairscape_models.schema" = ["reference_tables/*.csv"]
 "fairscape_models.validation" = ["shapes/*.ttl"]
-"fairscape_models.datasheet" = ["templates/*.j2", "templates/*.css"]
+"fairscape_models.artifacts.datasheet" = ["templates/*.j2", "templates/*.css"]
 
 [tool.coverage.run]
 omit = [
-    "fairscape_models/conversion/*",
+    "fairscape_models/artifacts/converter.py",
+    "fairscape_models/artifacts/mapping_utils.py",
+    "fairscape_models/artifacts/ai_readiness/*",
+    "fairscape_models/artifacts/croissant/*",
+    "fairscape_models/artifacts/d4d/*",
+    "fairscape_models/artifacts/linkset/*",
 ]
 
 [tool.coverage.report]

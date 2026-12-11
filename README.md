@@ -77,7 +77,7 @@ for r in report.results:
   python scripts/generate_profile.py profiles/evi-vocabulary.ttl
   ```
 
-- **Crosswalks.** `fairscape_models/conversion/` maps to and from Datasheets
+- **Crosswalks.** `fairscape_models/artifacts/` maps to and from Datasheets
   for Datasets and Croissant / Croissant-RAI.
 - **Tests.** `pytest`. The fixtures in `tests/test_rocrates/` are real crates
   that conform to the profile.

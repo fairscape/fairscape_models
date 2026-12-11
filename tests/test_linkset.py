@@ -5,8 +5,8 @@ import pathlib
 
 import pytest
 
-from fairscape_models.conversion.mapping.linkset import rocrate_to_linkset
-from fairscape_models.conversion.models.linkset import LINKSET_MEDIA_TYPE, Linkset
+from fairscape_models.artifacts.linkset.mapping import rocrate_to_linkset
+from fairscape_models.artifacts.linkset.models import LINKSET_MEDIA_TYPE, Linkset
 from fairscape_models.rocrate import ROCrateV1_2
 
 TEST_ROCRATES_PATH = pathlib.Path(__file__).parent / "test_rocrates"

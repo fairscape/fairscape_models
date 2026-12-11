@@ -1,7 +1,7 @@
 from typing import Any, Dict, List, Union
 from pathlib import Path
 import json
-from fairscape_models.conversion.models.AIReady import AIReadyScore, FairnessScore, ProvenanceScore, CharacterizationScore, PreModelExplainabilityScore, EthicsScore, SustainabilityScore, ComputabilityScore, SubCriterionScore
+from fairscape_models.artifacts.ai_readiness.models import AIReadyScore, FairnessScore, ProvenanceScore, CharacterizationScore, PreModelExplainabilityScore, EthicsScore, SustainabilityScore, ComputabilityScore, SubCriterionScore
 from fairscape_models.rocrate import ROCrateV1_2
 
 def score_rocrate(crate_data: Union[Dict[str, Any], ROCrateV1_2]) -> AIReadyScore:

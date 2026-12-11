@@ -1,7 +1,7 @@
 """Build a `DatasheetPage` from an RO-Crate and render it to HTML.
 
 `GenerateDatasheet.format` reads the crate once and fills the pydantic page
-models in `fairscape_models.datasheet.models`; `GenerateDatasheet.generate`
+models in `fairscape_models.artifacts.datasheet.models`; `GenerateDatasheet.generate`
 hands the page to the Jinja template. Every value that reaches a template is
 plain text, so crate-authored text is always autoescaped. The stylesheet is
 the one exception: it is template-owned, not crate-authored, and is passed as
@@ -36,7 +36,7 @@ from fairscape_models.rocrate import (
 from fairscape_models.sample import Sample
 from fairscape_models.schema import Schema
 from fairscape_models.software import Software
-from fairscape_models.datasheet.models import (
+from fairscape_models.artifacts.datasheet.models import (
     Badge,
     Card,
     CompositionSection,

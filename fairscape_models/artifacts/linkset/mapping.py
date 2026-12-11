@@ -16,8 +16,8 @@ know the address of any particular FAIRSCAPE deployment.
 import mimetypes
 from typing import Any, Dict, List, Optional
 
-from fairscape_models.conversion.mapping.croissant import map_format_to_mime_type
-from fairscape_models.conversion.models.linkset import LinkContext, Linkset, LinkTarget
+from fairscape_models.artifacts.croissant.mapping import map_format_to_mime_type
+from fairscape_models.artifacts.linkset.models import LinkContext, Linkset, LinkTarget
 from fairscape_models.rocrate import ROCrateV1_2
 
 # Short format names `map_format_to_mime_type` genuinely recognizes. Anything
