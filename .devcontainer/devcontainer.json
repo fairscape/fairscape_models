@@ -1,8 +1,11 @@
 {
 	"name": "fairscape_models",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/devcontainers/python:3",
-	"features": {},
+	"build": {
+		"dockerfile": "Dockerfile"
+	},
+	"features": {
+	},
 	"runArgs": ["--name", "fairscape_models"],
     "mounts": [
 		// Mount the local project root into the container at /workspace
@@ -34,6 +37,7 @@
 		"settings": {
 			"python.languageServer": "ty",
 			"python.analysis.typeCheckingMode": "basic", // Options: "off", "basic", "strict"
+			 "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
 			"python.analysis.autoImportCompletions": true
 		}
 		}
