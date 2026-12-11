@@ -29,14 +29,14 @@ requires-python = ">=3.9"
 # fairscape_models.schema.* infer/validate methods. The base package needs none.
 schema-tabular = ["frictionless>=5.0,<6.0", "pyarrow>=14", "pandas"]
 schema-hdf5 = ["h5py"]
-schema-signal = ["wfdb"]
+schema-signal = ["wfdb>=6.0"]
 schema-image = ["pydicom"]
 schema-infer = [
     "frictionless>=5.0,<6.0",
     "pyarrow>=14",
     "pandas",
     "h5py",
-    "wfdb",
+    "wfdb>=6.0",
     "pydicom",
 ]
 # SHACL validation against the FAIRSCAPE profile shapes (fairscape_models.validation.shacl).

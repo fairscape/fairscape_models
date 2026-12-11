@@ -225,7 +225,7 @@ class SignalSchema(NonTabularSchema):
 
         # Tier 1 — decode only the final frame; wfdb raises if the file is short.
         try:
-            wfdb.rdrecord(stem, sampfrom=header.sig_len - 1, physical=False)
+            wfdb.read_record(stem, start=header.sig_len - 1, kind="digital", layout="uniform")
         except FileNotFoundError:
             errors.append(ValidationErrorRecord(
                 message=f"Signal file is missing: {signal_files}",
@@ -243,10 +243,11 @@ class SignalSchema(NonTabularSchema):
         if not deep:
             return errors
 
-        # Tier 2. smooth_frames=False because the smoothed view averages each
+        # Tier 2. layout="expanded" because the uniform view averages each
         # frame down to one value and so cannot reproduce the stored checksum of
         # a multi-frequency channel (MIMIC-I 03700001 MCL1 is 4x oversampled).
-        record = wfdb.rdrecord(stem, physical=False, smooth_frames=False)
+        # The legacy Record view carries e_d_signal and calc_checksum.
+        record = wfdb.read_record(stem, kind="digital", layout="expanded").to_legacy_record()
         channels = record.e_d_signal
         observed_checksums = record.calc_checksum(expanded=True)
         declared_checksums = header.checksum or ()

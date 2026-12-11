@@ -1,6 +1,7 @@
 """WFDB signal schema infer/validate. Skipped without the schema-signal extra."""
 
 import pathlib
+from types import SimpleNamespace
 
 import pytest
 
@@ -156,15 +157,17 @@ def test_signal_tier1_skips_zero_length_record(tmp_path):
 def test_signal_tier2_reports_decoder_disagreement(wfdb_written, monkeypatch):
     """Defensive guard: unreachable from file state, so drive it with a stub decoder."""
     schema = SignalSchema.infer(wfdb_written, name="w", description="d")
-    real_rdrecord = wfdb.rdrecord
+    real_read_record = wfdb.read_record
 
     def short_read(stem, **kwargs):
-        record = real_rdrecord(stem, **kwargs)
-        if kwargs.get("sampfrom") is None:
-            record.e_d_signal = [record.e_d_signal[0][:500]]
-        return record
+        data = real_read_record(stem, **kwargs)
+        if kwargs.get("layout") != "expanded":
+            return data
+        record = data.to_legacy_record()
+        record.e_d_signal = [record.e_d_signal[0][:500]]
+        return SimpleNamespace(to_legacy_record=lambda: record)
 
-    monkeypatch.setattr(wfdb, "rdrecord", short_read)
+    monkeypatch.setattr(wfdb, "read_record", short_read)
     errors = schema.validate(wfdb_written, deep=True)
     assert any(e.failed_keyword == "const" and e.field == "shape" for e in errors)
     assert any(e.field == "MLII.length" for e in errors)

@@ -16,6 +16,7 @@ module never requires them. A missing `pyshacl` raises ImportError at call time.
 
 import json
 import pathlib
+import warnings as _warnings
 from typing import Any, Dict, List, Optional, Union
 
 from pydantic import BaseModel
@@ -106,7 +107,13 @@ def validate_shacl(
 
     data = _load_crate(crate)
     data_graph = rdflib.Graph()
-    data_graph.parse(data=json.dumps(data), format="json-ld")
+    # rdflib's JSON-LD parser wraps a plain Graph sink in a ConjunctiveGraph,
+    # which rdflib itself deprecates (parsing into a Dataset instead trips its
+    # deprecated default_context). Nothing here can avoid it, so silence just that.
+    with _warnings.catch_warnings():
+        _warnings.filterwarnings("ignore", message="ConjunctiveGraph is deprecated",
+                                 category=DeprecationWarning)
+        data_graph.parse(data=json.dumps(data), format="json-ld")
 
     shapes_graph = rdflib.Graph().parse(str(shapes or default_shapes_path()), format="turtle")
 

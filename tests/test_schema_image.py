@@ -25,8 +25,6 @@ def dicom_file(tmp_path):
     ds.BitsAllocated = 16
     ds.PixelRepresentation = 1
     ds.BodyPartExamined = "CHEST"
-    ds.is_little_endian = True
-    ds.is_implicit_VR = False
     ds.save_as(str(p))
     return str(p)
 
